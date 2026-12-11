@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모바일 테트리스</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #0f172a;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.game {
+  max-width: 360px;
+  margin: auto;
+  padding: 15px;
+}
+
+h1 { font-size: 24px; }
+
+.info {
+  display: flex;
+  justify-content: space-around;
+  margin: 15px 0;
+  font-weight: bold;
+}
+
+canvas {
+  width: min(240px, 80vw);
+  height: auto;
+  background: #111827;
+  border: 3px solid #64748b;
+  border-radius: 8px;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 15px;
+}
+
+button {
+  background: #334155;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 15px 5px;
+  font-size: 20px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:active { background: #0891b2; }
+
+.wide {
+  grid-column: span 2;
+  background: #0891b2;
+  font-size: 15px;
+}
+
+.small { font-size: 14px; }
+
+#restart { background: #15803d; }
+
+#status { font-size: 14px; }
+</style>
+</head>
+
+<body>
+<div class="game">
+  <h1>🧱 모바일 테트리스</h1>
+
+  <div class="info">
+    <span>점수: <b id="score">0</b></span>
+    <span>줄: <b id="lines">0</b></span>
+    <span>레벨: <b id="level">1</b></span>
+  </div>
+
+  <canvas id="board" width="240" height="480"></canvas>
+
+  <div class="controls">
+    <button id="left">◀</button>
+    <button id="rotate">⟳</button>
+    <button id="right">▶</button>
+    <button id="down">▼</button>
+
+    <button id="drop" class="wide">⏬ 바로 내리기</button>
+    <button id="pause" class="small">⏸ 일시정지</button>
+    <button id="restart" class="small">다시 시작</button>
+  </div>
+
+  <p id="status">게임 시작!</p>
+</div>
+
+<script>
+const canvas = document.getElementById("board");
+const ctx = canvas.getContext("2d");
+
+const W = 10;
+const H = 20;
+const SIZE = 24;
+
+const colors = [
+  "",
+  "#22d3ee",
+  "#facc15",
+  "#a78bfa",
+  "#4ade80",
+  "#fb7185",
+  "#60a5fa",
+  "#fb923c"
+];
+
+const shapes = [
+  [[1,1,1,1]],
+  [[2,2],[2,2]],
+  [[0,3,0],[3,3,3]],
+  [[0,4,4],[4,4,0]],
+  [[5,5,0],[0,5,5]],
